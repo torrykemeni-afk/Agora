@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07532f">
+  <meta name="description" content="AGORA, club de chimie de l’Université Denis Sassou-N’Guesso à Kintélé : conférences, ateliers, visites et projets.">
+  <title>AGORA — Club de chimie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-950:#062916;
+      --green-900:#083c20;
+      --green-800:#0a4a29;
+      --green-700:#12633a;
+      --green-500:#24a866;
+      --lime:#b7df72;
+      --cream:#f5f7ef;
+      --paper:#ffffff;
+      --ink:#13251b;
+      --muted:#66756b;
+      --line:#dde5dd;
+      --shadow:0 20px 60px rgba(7,83,47,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    body.menu-open{overflow:hidden}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #ffd166;outline-offset:4px}
+    .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+
+    .topbar{height:78px;display:flex;align-items:center;position:fixed;inset:0 0 auto;z-index:20;background:rgba(245,247,239,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(19,37,27,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;color:var(--green-950)}
+    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green-800);color:white;position:relative;letter-spacing:0}
+    .brand-mark::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--lime);border-radius:50%}
+    .nav-links{display:flex;align-items:center;gap:6px}
+    .nav-links a{padding:10px 12px;border-radius:999px;font-size:.95rem;font-weight:600;color:#466150}
+    .nav-links a:hover,.nav-links a.active{color:var(--green-800);background:white}
+    .nav .join{margin-left:8px;padding:11px 18px;background:var(--green-800);color:white;border-radius:999px;font-weight:700}
+    .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:white;border-radius:50%;font-size:1.25rem}
+
+    .hero{min-height:720px;padding:150px 0 82px;display:flex;align-items:center;background:
+      radial-gradient(circle at 82% 30%,rgba(183,223,114,.26),transparent 18%),
+      linear-gradient(135deg,var(--green-950),var(--green-800));color:white;overflow:hidden}
+    .hero .container{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:var(--lime)}
+    .eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+    .hero h1{max-width:780px;margin:20px 0 24px;font-family:"Playfair Display",serif;font-size:clamp(3.8rem,7vw,6.8rem);line-height:.94;letter-spacing:-.055em}
+    .hero h1 em{color:var(--lime);font-style:normal}
+    .hero-copy{max-width:590px;font-size:1.15rem;color:#d4e2d7}
+    .hero-actions{display:flex;gap:12px;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:800;transition:.2s ease}
+    .btn-primary{background:var(--lime);color:var(--green-950)}
+    .btn-secondary{border-color:rgba(255,255,255,.35);color:white;background:rgba(255,255,255,.06)}
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-card{min-height:430px;border:1px solid rgba(255,255,255,.16);border-radius:42px;background:rgba(255,255,255,.07);box-shadow:0 30px 80px rgba(0,0,0,.18);padding:26px;position:relative}
+    .molecule{height:100%;min-height:378px;border-radius:32px;background:
+      linear-gradient(rgba(5,49,27,.15),rgba(5,49,27,.82)),
+      radial-gradient(circle at 60% 45%,#b7df72 0 6%,transparent 7%),
+      radial-gradient(circle at 32% 38%,#52b87d 0 5%,transparent 6%),
+      radial-gradient(circle at 45% 68%,#79c9a2 0 5%,transparent 6%),
+      linear-gradient(145deg,#76a98b,#0c4b2a);position:relative;overflow:hidden}
+    .molecule::before,.molecule::after{content:"";position:absolute;border:2px solid rgba(255,255,255,.5);border-radius:50%;transform:rotate(-28deg)}
+    .molecule::before{width:300px;height:150px;top:82px;left:36px}
+    .molecule::after{width:210px;height:100px;bottom:70px;right:-20px}
+    .hero-stat{position:absolute;right:-20px;bottom:-24px;width:170px;padding:18px;background:white;color:var(--green-950);border-radius:20px;box-shadow:var(--shadow)}
+    .hero-stat strong{display:block;font-family:"Playfair Display",serif;font-size:2.2rem;line-height:1}
+    .hero-stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+    section{padding:96px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
+    .section-head h2{font-family:"Playfair Display",serif;font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04;margin:8px 0 0;letter-spacing:-.04em;color:var(--green-950)}
+    .section-head p{max-width:460px;margin:0;color:var(--muted)}
+
+    #apropos{background:white}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px}
+    .about-card{background:var(--green-950);color:white;border-radius:var(--radius);padding:42px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-card blockquote{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3vw,3rem);line-height:1.15;margin:0}
+    .about-card span{color:var(--lime);font-weight:700}
+    .principles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .principle{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--cream)}
+    .principle-num{font-family:"Playfair Display",serif;font-size:2.3rem;color:var(--green-500)}
+    .principle h3{margin:12px 0 8px}
+    .principle p{margin:0;color:var(--muted)}
+
+    #activites{background:var(--cream)}
+    .activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .activity{min-height:320px;padding:28px;border-radius:22px;background:white;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s ease}
+    .activity:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+    .activity-icon{width:58px;height:58px;border-radius:18px;background:var(--green-800);color:white;display:grid;place-items:center;font-size:1.55rem}
+    .activity h3{margin:auto 0 8px;font-size:1.35rem}
+    .activity p{margin:0;color:var(--muted)}
+
+    #bureau{background:white}
+    .org-grid{display:grid;gap:18px}
+    .org-role{border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+    .org-role h3{margin:4px 0;color:var(--green-800)}
+    .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .member{min-height:86px;padding:14px 16px;border-radius:16px;background:var(--cream);display:flex;align-items:center;gap:13px}
+    .avatar{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--green-800);color:white;font-weight:800}
+    .member strong{display:block;font-size:.95rem}
+    .member span{display:block;color:var(--muted);font-size:.82rem}
+
+    #vie{background:var(--green-950);color:white}
+    #vie .section-head h2{color:white}
+    #vie .section-head p{color:#b9c8be}
+    .event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .event-card{min-height:230px;padding:26px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.05);display:flex;flex-direction:column}
+    .event-date{color:var(--lime);font-size:.82rem;font-weight:800;text-transform:uppercase}
+    .event-card h3{margin:auto 0 10px;font-family:"Playfair Display",serif;font-size:1.55rem}
+
+    #adhesion{background:var(--lime)}
+    .join-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+    .join-grid h2{font-family:"Playfair Display",serif;font-size:clamp(3rem,6vw,5.4rem);line-height:.98;letter-spacing:-.04em;margin:8px 0 20px;color:var(--green-950)}
+    .join-grid p{max-width:550px;color:#3e5c49}
+    .price-card{background:white;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    .price-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+    .price-row:last-of-type{border:0}
+    .price-row strong{color:var(--green-800)}
+
+    #faq{background:white}
+    .faq-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:60px}
+    .faq-layout h2{font-family:"Playfair Display",serif;font-size:3.6rem;line-height:1;margin:8px 0;color:var(--green-950)}
+    details{border-bottom:1px solid var(--line)}
+    summary{list-style:none;padding:22px 0;font-weight:800;display:flex;justify-content:space-between;gap:20px;cursor:pointer}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--green-500);font-size:1.5rem}
+    details[open] summary::after{content:"−"}
+    details p{margin:0;padding:0 40px 22px 0;color:var(--muted)}
+
+    #contact{background:var(--cream)}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px}
+    .contact-copy h2{font-family:"Playfair Display",serif;font-size:4rem;line-height:1;margin:8px 0 20px;color:var(--green-950)}
+    form{display:grid;gap:14px;background:white;border:1px solid var(--line);border-radius:24px;padding:28px}
+    label{display:grid;gap:7px;font-size:.88rem;font-weight:700}
+    input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#fbfcfa;color:var(--ink)}
+    textarea{min-height:130px;resize:vertical}
+
+    footer{padding:38px 0;background:var(--green-950);color:#c7d4cb}
+    .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-grid .brand{color:white}
+    .footer-links{display:flex;gap:18px;font-size:.9rem}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:980px){
+      .nav-links{position:fixed;inset:78px 20px auto;background:white;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;display:none}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:14px}
+      .nav .join{display:none}
+      .menu-btn{display:grid;place-items:center}
+      .hero .container,.about-grid,.join-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:125px}
+      .hero-card{max-width:620px;width:100%;margin-inline:auto}
+      .activity-grid{grid-template-columns:1fr 1fr}
+      .org-role{grid-template-columns:1fr}
+      .faq-layout{grid-template-columns:1fr;gap:20px}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 28px,1120px)}
+      section{padding:72px 0}
+      .hero h1{font-size:3.7rem}
+      .hero-card{min-height:330px}.molecule{min-height:278px}
+      .hero-stat{right:-4px}
+      .section-head{display:block}.section-head p{margin-top:14px}
+      .principles,.activity-grid,.event-grid,.members{grid-template-columns:1fr}
+      .about-card{padding:28px}
+      .members{gap:8px}
+      .org-role{padding:18px}
+      .footer-grid{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="Retour à l’accueil">
+        <span class="brand-mark">A</span><span>AGORA</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#activites">Activités</a>
+        <a href="#bureau">Bureau</a>
+        <a href="#vie">Évènements</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="join" href="#adhesion">Nous rejoindre</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Club de chimie · UDSN</span>
+          <h1>La chimie en <em>mouvement.</em></h1>
+          <p class="hero-copy">Apprendre, valoriser, innover. AGORA est le club de chimie de l’Université Denis Sassou-N’Guesso, à Kintélé, où la curiosité devient projet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#adhesion">Devenir membre <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#activites">Découvrir le club</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Illustration scientifique abstraite">
+          <div class="molecule"></div>
+          <div class="hero-stat"><strong>2026</strong><span>Nouvelle dynamique</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Notre identité</span><h2>Une science qui<br>se partage.</h2></div>
+          <p>AGORA est un club apolitique, non confessionnel et sans but lucratif, installé à la Faculté des Sciences Appliquées.</p>
+        </div>
+        <div class="about-grid reveal">
+          <article class="about-card">
+            <blockquote>Transformer la curiosité scientifique en projets utiles et accessibles.</blockquote>
+            <span>Notre ambition →</span>
+          </article>
+          <div class="principles">
+            <article class="principle"><span class="principle-num">01</span><h3>Apprendre</h3><p>Promouvoir la culture scientifique, particulièrement en chimie.</p></article>
+            <article class="principle"><span class="principle-num">02</span><h3>Pratiquer</h3><p>Apprendre en faisant à travers des ateliers et des projets.</p></article>
+            <article class="principle"><span class="principle-num">03</span><h3>Partager</h3><p>Créer des rencontres autour des sciences et du campus.</p></article>
+            <article class="principle"><span class="principle-num">04</span><h3>Innover</h3><p>Faire émerger des initiatives concrètes, ensemble.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activites">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Nos activités</span><h2>De l’idée à l’action.</h2></div>
+          <p>Un programme varié pour explorer, expérimenter et mettre la science en pratique.</p>
+        </div>
+        <div class="activity-grid reveal">
+          <article class="activity"><span class="activity-icon">◉</span><h3>Conférences</h3><p>Des rencontres autour des sciences.</p></article>
+          <article class="activity"><span class="activity-icon">⌁</span><h3>Ateliers</h3><p>La pratique, pour apprendre en faisant.</p></article>
+          <article class="activity"><span class="activity-icon">◎</span><h3>Visites</h3><p>Découvrir la science sur le terrain.</p></article>
+          <article class="activity"><span class="activity-icon">↗</span><h3>Projets</h3><p>Créer et mener des initiatives ensemble.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bureau">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Organigramme</span><h2>Le bureau AGORA.</h2></div>
+          <p>Une équipe engagée au service de la vie scientifique du club.</p>
+        </div>
+        <div class="org-grid reveal" id="orgGrid"></div>
+      </div>
+    </section>
+
+    <section id="vie">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Vie du club</span><h2>Derniers moments forts.</h2></div>
+          <p>Les étapes clés et les rendez-vous qui rythment l’aventure AGORA.</p>
+        </div>
+        <div class="event-grid reveal">
+          <article class="event-card"><span class="event-date">26 décembre 2026</span><h3>Nomination du bureau</h3><span>→</span></article>
+          <article class="event-card"><span class="event-date">27 décembre 2026</span><h3>Adoption des statuts</h3><span>→</span></article>
+          <article class="event-card"><span class="event-date">À venir</span><h3>Le prochain rendez-vous scientifique</h3><span>→</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="adhesion">
+      <div class="container join-grid reveal">
+        <div>
+          <span class="eyebrow" style="color:#0a4a29">Adhésion</span>
+          <h2>Ta place est<br>dans l’équipe.</h2>
+          <p>Tous les étudiants de l’Université Denis Sassou-N’Guesso peuvent rejoindre AGORA.</p>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Adhésion</span><strong>300 FCFA</strong></div>
+          <div class="price-row"><span>Cotisation mensuelle</span><strong>150 FCFA</strong></div>
+          <div class="price-row"><span>Accès</span><strong>À tous les projets</strong></div>
+          <a class="btn" style="width:100%;margin-top:18px;background:#083c20;color:white" href="#contact">Faire une demande</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq-layout">
+        <div class="reveal"><span class="eyebrow" style="color:#12633a">Questions fréquentes</span><h2>À savoir.</h2></div>
+        <div class="reveal">
+          <details open><summary>Qui peut adhérer ?</summary><p>Tous les étudiants de l’Université Denis Sassou-N’Guesso.</p></details>
+          <details><summary>Combien coûte l’adhésion ?</summary><p>300 FCFA, puis 150 FCFA de cotisation par mois.</p></details>
+          <details><summary>Que fait-on au club ?</summary><p>Des conférences, des ateliers, des visites et des projets.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow" style="color:#12633a">Contact</span>
+          <h2>Échangeons.</h2>
+          <p>Une question, une idée de projet ou envie d’intégrer AGORA ? Écris-nous.</p>
+        </div>
+        <form class="reveal" id="contactForm">
+          <label>Nom<input name="name" required autocomplete="name"></label>
+          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn btn-primary" type="submit" style="background:#083c20;color:white">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <a class="brand" href="#accueil"><span class="brand-mark">A</span><span>AGORA</span></a>
+      <div class="footer-links"><a href="#apropos">À propos</a><a href="#activites">Activités</a><a href="#contact">Contact</a></div>
+      <span>© 2026 AGORA</span>
+    </div>
+  </footer>
+
+  <script>
+    const members = {
+      "Présidence": [
+        ["Davel Béni ALOMBANGOYE","Président"],
+        ["Lévi Ruben BANTSIMBA","Vice-président"]
+      ],
+      "Secrétariat général": [
+        ["Sovina ASSOUENE","Secrétaire générale"],
+        ["Noble Roberron N’GATSE","Secrétaire général adjoint"]
+      ],
+      "Finances et coordination": [
+        ["Daimande Beoncy NGALA OKOUERE","Trésorière"],
+        ["Dieu-Le-Veut Bradnel KIYENGUI MOUSSOUNDA","Coordonnateur général"]
+      ],
+      "Scientifique et recherche": [
+        ["Mars Landry MOLETHE EKOUWA","Responsable scientifique"],
+        ["Gaincher Hosni NDAMBA BATADILA","Recherche et développement"],
+        ["Belly La Chance KOMA","Membre"],
+        ["Gothard Louange LOUAMBA MAMPOUYA","Membre"],
+        ["MIFOUNDOU KIMBASSA","Membre"]
+      ],
+      "Projets et partenariats": [
+        ["Rabbit Ronel Divin MPILIYA","Responsable"],
+        ["Antoineta Paule Julcie MAMPOUYA","Membre"],
+        ["Dhéo Arthur NGOLO","Membre"],
+        ["Henrietta-Laura INDZANGA-IBEAHO","Membre"]
+      ],
+      "Communication": [
+        ["Blandine NGABANGUI","Responsable"],
+        ["Torandin KEMENI ONANA OPAMA","Adjoint à la communication"],
+        ["Hurnella Céleste NGOLO NKELLE","Membre"],
+        ["Audicia Princis IBARA","Membre"]
+      ],
+      "Logistique": [
+        ["Avane LOUMONI","Responsable"],
+        ["Destiné Lovelle MASSAKIDI PEMBA","Membre"],
+        ["Beaugrand MBOUILOU-CETY","Membre"],
+        ["Promesse Divine ODJO","Membre"]
+      ]
+    };
+
+    const initials = name => name.split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join('').replace(/[^A-Za-zÀ-ÿ]/g,'').toUpperCase();
+    const orgGrid = document.getElementById('orgGrid');
+    orgGrid.innerHTML = Object.entries(members).map(([role,list]) => `
+      <article class="org-role">
+        <h3>${role}</h3>
+        <div class="members">${list.map(([name,position]) => `
+          <div class="member"><span class="avatar">${initials(name)}</span><div><strong>${name}</strong><span>${position}</span></div></div>
+        `).join('')}</div>
+      </article>
+    `).join('');
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? '×' : '☰';
+      document.body.classList.toggle('menu-open', open);
+    });
+    navLinks.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '☰';
+      document.body.classList.remove('menu-open');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Contact AGORA — ' + data.get('name'));
+      const body = encodeURIComponent('Nom : ' + data.get('name') + '\nE-mail : ' + data.get('email') + '\n\n' + data.get('message'));
+      location.href = `mailto:adresse-du-club@exemple.com?subject=${subject}&body=${body}`;
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const links = [...document.querySelectorAll('.nav-links a')];
+    window.addEventListener('scroll', () => {
+      let current = 'accueil';
+      for(const section of sections){if(section.getBoundingClientRect().top <= 140) current = section.id}
+      links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
+    }, {passive:true});
+  </script>
+</body>
+</html>
