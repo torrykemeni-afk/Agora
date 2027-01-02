@@ -35,9 +35,8 @@
     .skip:focus { top: 10px; }
     .top { position: fixed; inset: 0 0 auto; z-index: 10; height: 76px; background: rgba(245,244,237,.94); border-bottom: 1px solid rgba(16,47,37,.1); backdrop-filter: blur(14px); }
     .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--forest); font-size: 1.08rem; font-weight: 700; letter-spacing: .14em; }
-    .brand-logo { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; background: white; }
-    .brand-name { white-space: nowrap; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; color: var(--forest); font-size: 1.08rem; font-weight: 700; letter-spacing: .14em; }
+    .brand-mark { width: 40px; height: 40px; border: 1px solid var(--forest); border-radius: 50%; display: grid; place-items: center; font: 700 1.25rem var(--serif); letter-spacing: 0; }
     .links { display: flex; align-items: center; gap: 25px; }
     .links a { color: #43584a; font-size: .9rem; font-weight: 600; }
     .links a:hover { color: var(--forest-2); }
@@ -45,13 +44,9 @@
     .nav-join:hover, .button:hover { background: var(--leaf); color: var(--forest); transform: translateY(-2px); }
     .menu { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--forest); font-size: 1.25rem; }
 
-    .hero { min-height: 690px; padding: 146px 0 100px; color: var(--white); background: var(--forest); overflow: hidden; position: relative; display: flex; align-items: center; }
-    .hero-slides, .hero::after { position: absolute; inset: 0; }
-    .hero-slides { overflow: hidden; }
-    .hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; opacity: 0; transform: scale(1.025); transition: opacity 1s ease; }
-    .hero-slides img.active { opacity: 1; }
-    .hero::after { content: ""; z-index: 0; background: linear-gradient(90deg, rgba(6,24,18,.91) 0%, rgba(7,32,23,.78) 46%, rgba(9,35,25,.38) 100%), linear-gradient(0deg, rgba(6,24,18,.42), transparent 50%); pointer-events: none; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 720px); align-items: center; position: relative; z-index: 1; }
+    .hero { min-height: 690px; padding: 146px 0 82px; color: var(--white); background: var(--forest); overflow: hidden; position: relative; }
+    .hero::after { content: ""; position: absolute; width: 610px; height: 610px; border: 1px solid rgba(201,239,129,.15); border-radius: 50%; right: -215px; top: 25px; box-shadow: 0 0 0 54px rgba(201,239,129,.035), 0 0 0 110px rgba(201,239,129,.025); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; position: relative; z-index: 1; }
     .kicker { display: flex; align-items: center; gap: 12px; color: var(--leaf); font-size: .76rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; }
     h1, h2, h3, p { margin-top: 0; }
@@ -61,10 +56,17 @@
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
     .button-light { border-color: rgba(255,255,255,.44); background: transparent; color: white; }
     .button-light:hover { border-color: var(--leaf); }
-    .slide-controls { position: absolute; z-index: 2; right: max(24px, calc((100vw - 1120px) / 2)); bottom: 28px; display: flex; align-items: center; gap: 8px; padding: 8px; color: white; background: rgba(7,25,18,.7); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); }
-    .slide-controls button { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.36); background: transparent; color: white; font-size: 1.12rem; }
-    .slide-controls button:hover { color: var(--forest); background: var(--leaf); }
-    .slide-status { min-width: 100px; padding: 0 8px; font-size: .78rem; font-weight: 600; text-align: center; }
+    .hero-art { min-height: 440px; display: grid; place-items: center; position: relative; }
+    .orbit { position: absolute; width: min(100%, 430px); aspect-ratio: 1; border: 1px solid rgba(201,239,129,.28); border-radius: 50%; transform: rotate(-24deg) scaleY(.55); }
+    .orbit:nth-child(2) { transform: rotate(40deg) scaleY(.55); }
+    .orbit:nth-child(3) { transform: rotate(90deg) scaleY(.55); }
+    .atom { position: absolute; width: 28px; height: 28px; border: 7px solid var(--leaf); background: var(--forest); border-radius: 50%; box-shadow: 0 0 30px rgba(201,239,129,.3); }
+    .atom.a1 { top: 15%; left: 22%; }
+    .atom.a2 { top: 22%; right: 12%; width: 18px; height: 18px; border-width: 5px; }
+    .atom.a3 { bottom: 20%; left: 12%; width: 20px; height: 20px; border-width: 5px; }
+    .atom.a4 { bottom: 14%; right: 26%; width: 36px; height: 36px; }
+    .core { width: 175px; height: 175px; border: 1px solid rgba(201,239,129,.6); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(201,239,129,.16), rgba(16,47,37,.2) 70%); color: var(--leaf); font: 600 4.4rem var(--serif); }
+    .art-label { position: absolute; bottom: 24px; right: 0; padding: 12px 16px; background: var(--leaf); color: var(--forest); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 
     section { padding: 94px 0; }
     .section-top { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 38px; }
@@ -147,7 +149,9 @@
       .links a { padding: 12px; }
       .menu { display: grid; place-items: center; }
       .nav-join { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
       .hero { min-height: auto; }
+      .hero-art { min-height: 360px; }
       .activity-grid { grid-template-columns: repeat(2, 1fr); }
       .join-grid, .contact-grid { gap: 35px; }
     }
@@ -155,9 +159,10 @@
       .wrap { width: calc(100% - 32px); }
       .top { height: 68px; }
       .links { top: 67px; left: 16px; right: 16px; }
-      .hero { min-height: 620px; padding: 120px 0 125px; }
+      .hero { padding: 120px 0 60px; }
       h1 { font-size: clamp(3.15rem, 16vw, 4.8rem); }
-      .slide-controls { right: 16px; bottom: 18px; }
+      .hero-art { min-height: 300px; }
+      .core { width: 135px; height: 135px; font-size: 3.5rem; }
       section { padding: 68px 0; }
       .section-top { display: block; margin-bottom: 28px; }
       .section-top p { margin-top: 14px; }
@@ -180,7 +185,7 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="top">
     <div class="wrap nav">
-      <a class="brand" href="#accueil" aria-label="AGORA, accueil"><img class="brand-logo" src="assets/agora-logo.jpg" alt=""><span class="brand-name">AGORA</span></a>
+      <a class="brand" href="#accueil" aria-label="AGORA, accueil"><span class="brand-mark" aria-hidden="true">A</span><span>AGORA</span></a>
       <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">☰</button>
       <nav class="links" id="navigation" aria-label="Navigation principale">
         <a href="#club">Le club</a><a href="#activites">Activités</a><a href="#bureau">Bureau</a><a href="#actualites">Actualités</a><a href="#questions">FAQ</a>
@@ -190,11 +195,6 @@
   </header>
   <main id="contenu">
     <section class="hero" id="accueil">
-      <div class="hero-slides" aria-hidden="true">
-        <img class="active" src="assets/hero-ceremony.jpg" alt="" fetchpriority="high">
-        <img src="assets/hero-lab.jpg" alt="" loading="lazy">
-        <img src="assets/hero-science.jpg" alt="" loading="lazy">
-      </div>
       <div class="wrap hero-grid">
         <div>
           <div class="kicker">Club de chimie · UDSN</div>
@@ -202,12 +202,12 @@
           <p class="hero-copy">Apprendre, valoriser, innover. AGORA réunit les étudiants de l’Université Denis Sassou-N’Guesso autour d’une même curiosité scientifique.</p>
           <div class="hero-actions"><a class="button" href="#adhesion">Rejoindre AGORA <span aria-hidden="true">↗</span></a><a class="button button-light" href="#club">Découvrir le club</a></div>
         </div>
-      </div>
-      <div class="slide-controls" role="group" aria-label="Commandes du diaporama de fond">
-        <button id="slide-prev" type="button" aria-label="Photo précédente">‹</button>
-        <button id="slide-toggle" type="button" aria-label="Mettre le diaporama en pause" aria-pressed="false">Ⅱ</button>
-        <button id="slide-next" type="button" aria-label="Photo suivante">›</button>
-        <span class="slide-status" id="slide-status" aria-live="polite">Photo 1 sur 3</span>
+        <div class="hero-art" role="img" aria-label="Illustration abstraite d’une molécule">
+          <i class="orbit"></i><i class="orbit"></i><i class="orbit"></i>
+          <i class="atom a1"></i><i class="atom a2"></i><i class="atom a3"></i><i class="atom a4"></i>
+          <div class="core" aria-hidden="true">Ag</div>
+          <div class="art-label">La science, ensemble</div>
+        </div>
       </div>
     </section>
     <section class="about" id="club">
@@ -280,7 +280,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap foot"><a class="brand" href="#accueil"><img class="brand-logo" src="assets/agora-logo.jpg" alt=""><span class="brand-name">AGORA</span></a><small>Club de chimie · Université Denis Sassou-N’Guesso · Kintélé</small><small>© <span id="year"></span> AGORA</small></div></footer>
+  <footer><div class="wrap foot"><a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">A</span><span>AGORA</span></a><small>Club de chimie · Université Denis Sassou-N’Guesso · Kintélé</small><small>© <span id="year"></span> AGORA</small></div></footer>
   <script>
     const groups = [
       ["Présidence", [["Davel Béni ALOMBANGOYE","Président"],["Lévi Ruben BANTSIMBA","Vice-président"]]],
@@ -330,27 +330,6 @@
       }
     });
     document.getElementById("year").textContent = String(new Date().getFullYear());
-    const slides = [...document.querySelectorAll(".hero-slides img")];
-    const slideStatus = document.getElementById("slide-status");
-    const slideToggle = document.getElementById("slide-toggle");
-    let activeSlide = 0;
-    let slideTimer;
-    let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function showSlide(index) {
-      activeSlide = (index + slides.length) % slides.length;
-      slides.forEach((slide, position) => slide.classList.toggle("active", position === activeSlide));
-      slideStatus.textContent = `Photo ${activeSlide + 1} sur ${slides.length}`;
-    }
-    function updateSlideControl() {
-      slideToggle.textContent = paused ? "▶" : "Ⅱ";
-      slideToggle.setAttribute("aria-label", paused ? "Lancer le diaporama" : "Mettre le diaporama en pause");
-      slideToggle.setAttribute("aria-pressed", String(paused));
-      if (slideTimer) window.clearInterval(slideTimer);
-      if (!paused) slideTimer = window.setInterval(() => showSlide(activeSlide + 1), 6000);
-    }
-    document.getElementById("slide-prev").addEventListener("click", () => { showSlide(activeSlide - 1); updateSlideControl(); });
-    document.getElementById("slide-next").addEventListener("click", () => { showSlide(activeSlide + 1); updateSlideControl(); });
-    slideToggle.addEventListener("click", () => { paused = !paused; updateSlideControl(); });
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
         entry.target.classList.add("shown");
